@@ -185,3 +185,6 @@ img { display: block; }
   html { scroll-behavior: auto; }
   * { transition-duration: .01ms !important; }
 }
+
+.foot .legal a { color: inherit; text-decoration: none; }
+.foot .legal a:hover { text-decoration: underline; }
