@@ -2283,7 +2283,7 @@ async function init() {
   const closeLang = () => langSw.classList.remove('open');
   document.querySelectorAll('.lang-switch [data-lang]').forEach((b) => {
     b.onclick = (e) => {
-      if (isMobile() && b.getAttribute('aria-pressed') === 'true') {
+      if ((isMobile() || els.app.classList.contains('head-compact')) && b.getAttribute('aria-pressed') === 'true') {
         e.stopPropagation();
         const open = !langSw.classList.contains('open');
         langSw.classList.toggle('open', open);
@@ -2298,6 +2298,12 @@ async function init() {
     };
   });
   document.addEventListener('click', (e) => { if (!langSw.contains(e.target)) closeLang(); });
+  // Panel estrecho (menos de 3 columnas de productos): cabecera compacta como en el móvil /* HEAD-COMPACT */
+  const HEAD_COMPACT_W = 495;
+  new ResizeObserver(() => {
+    const compact = !isMobile() && document.getElementById('drawer').offsetWidth < HEAD_COMPACT_W;
+    if (compact !== els.app.classList.contains('head-compact')) { els.app.classList.toggle('head-compact', compact); closeLang(); }
+  }).observe(document.getElementById('drawer'));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLang(); });
   renderTools();
   setupResizer();
